@@ -1,3 +1,10 @@
+/* Faz padding e borda entrarem na largura total, evitando rolagem lateral no celular */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f7f6; /* Cor de fundo suave */
@@ -45,11 +52,12 @@ input[type="text"],
 input[type="number"],
 input[type="date"],
 input[type="time"] {
-    width: calc(100% - 10px);
+    width: 100%;
+    min-width: 0;
     padding: 8px;
+    font-size: 16px; /* 16px evita o zoom automático do iPhone ao tocar no campo */
     border: 1px solid #ccc;
     border-radius: 4px;
-    box-sizing: border-box; /* Garante que o padding não aumente o tamanho total */
 }
 
 button[type="submit"] {
@@ -84,7 +92,9 @@ button[type="submit"]:hover {
 
 #metrics-summary {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-around;
+    gap: 10px;
     padding: 15px 0;
     border-bottom: 1px solid #eee;
     margin-bottom: 20px;
@@ -92,4 +102,41 @@ button[type="submit"]:hover {
 
 #metrics-summary strong {
     color: #007bff;
+}
+
+/* Gráficos nunca passam da largura da tela */
+canvas {
+    max-width: 100%;
+}
+
+/* Ajustes para celular */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header {
+        margin-bottom: 20px;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    #registroTrade,
+    #dashboard {
+        padding: 18px;
+    }
+
+    #registroTrade {
+        max-width: 100%;
+    }
+
+    #dashboard h2 {
+        font-size: 1.3rem;
+    }
+
+    button[type="submit"] {
+        padding: 14px 15px; /* Área de toque maior para o dedo */
+    }
 }
